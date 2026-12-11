@@ -29,12 +29,12 @@ const INTRO = {
   ],
   mission: `A container of ${'Aurora X'} phones from ${'Northstar Mobile'} has been detained at customs under a forced-labor import ban. Northstar says its supply chain is clean. You are a team of Lumen Watch investigators. Your team has 30 minutes to trace the shipment back through five sealed rooms, one for each stage of the chain, and bring evidence to the customs hearing.`,
   how: [
-    'Before each level, read a short briefing: where you are, what\u2019s at stake and the question you need to answer. The timer pauses while you read.',
-    'Each level is one stage of the supply chain. Walk your investigator around the 3D site.',
-    'Each player has their own keys (shown on the setup screen), and everyone can move at once. You can also select a player\u2019s name, then click the floor to walk there.',
-    'Step onto your own glowing clue pads to collect clues. Each clue belongs to one player, so everyone has to move.',
-    'Step onto the simulation console to open the Monte Carlo lab and the map. Run the simulation and solve the lock.',
-    'When the lock opens, everyone must stand on the exit pad to reach the next level.',
+    'Read the briefing. Before each level, a page explains where you are and the question your team must answer. The timer pauses while you read.',
+    'Walk onto your glowing ring. Each clue has a ring in one player\u2019s colour, with a floating marker above it.',
+    'Open the simulator. One player steps onto the simulator ring to open the Monte Carlo lab.',
+    'Run the simulation and compare the bars with the orange line (what really happened).',
+    'Open the lock by answering the question in the side panel.',
+    'Escape together: everyone walks onto the green exit ring.',
     'Stuck? Ask ORACLE for a hint. You get 3 per level.'
   ]
 };

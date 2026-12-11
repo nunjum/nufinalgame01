@@ -1,6 +1,6 @@
-# Escape the Chain · 3D co-op escape room with level briefings (RISK: High Tech)
+# Escape the Chain · night investigation edition (RISK: High Tech)
 
-A **30-minute, 2–4 player** 3D escape room about forced labor in the cobalt supply chain. Each player walks their own animated investigator through **five 3D levels**, one for each stage of the chain. Every level ends in a **Monte Carlo simulation** with a live **map**. The companies and people in the levels are **fictional**. The **introduction and ending show the real cases** behind each level, with sources.
+A **30-minute, 2–4 player** 3D escape room about forced labor in the cobalt supply chain. Each player walks their own investigator through **five realistic night-time 3D levels** (rain, wet ground, floodlights and shadows), one for each stage of the chain. A **briefing page** comes before every level. Every level ends in a **Monte Carlo simulation** with a live **map**. The companies and people in the levels are **fictional**. The **introduction and ending show the real cases** behind each level, with sources.
 
 > **Play:** open `index.html` in a browser, or turn on GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root). It needs no install and no outside libraries: the 3D is hand-written WebGL.
 
@@ -38,8 +38,16 @@ A **30-minute, 2–4 player** 3D escape room about forced labor in the cobalt su
 
 - Everyone moves at the same time. Movement follows the camera, so "up" always means away from the screen.
 - **Mouse / touch:** select a player's name chip (or press 1–4), then click the floor. The character finds a path around obstacles (A* pathfinding).
-- **Keyboard-only / screen reader:** the "Walk to" buttons in the Objectives panel send the selected player to their pads.
-- **Camera:** drag to rotate, scroll to zoom, or use the on-screen buttons.
+- **Keyboard-only / screen reader:** the "Walk to" buttons under “Your steps” send the selected player to their rings.
+- **Camera:** drag to rotate, scroll or pinch to zoom, or use the on-screen buttons.
+
+### Clear instructions (this version)
+- **How to play** on the start screen: six numbered step cards and a controls table with each player's keys.
+- **Next step banner** at the top of the 3D view. It always says what to do now, by name and colour (e.g. “Maya → clue 1 · Ana → the simulator”).
+- **Floating markers** above every ring a player still has to reach. Ring labels say “Clue 1 · Maya step here”.
+- **Your steps** in the side panel: five numbered steps, with the current one highlighted in orange and finished ones ticked.
+- Numbered mini-instructions in every Monte Carlo lab, and a “What to do in this level” list on every briefing page.
+- A **Controls** card in the 3D view (open on level 1 on larger screens).
 
 ### Level briefings (this version)
 Before every level, the team sees a **briefing screen**: a rotating 3D preview of the site, a short synopsis of the story so far, **the question the level asks**, where it takes place, who they'll meet, which simulation and map they'll use, what to look for, and which player is responsible for which pad. Briefings **explain the level without giving the answer**. The timer pauses while the team reads, and the mine level carries a content note. Briefing text is in `SYNOPSIS` in `data.js`.
@@ -82,11 +90,14 @@ With 2 or 3 players, some players own more than one pad. With 4 players, everyon
 
 *Check the wording against the original sources before presenting.*
 
-### 3D engine
-- Hand-written WebGL 1: smooth lighting with sun and sky light, rim light, distance fog, an animated water shader, a blueprint grid on the floor, soft blob shadows and glowing pulsing pads.
-- **Characters** are built from parts (legs, torso, ID badge, arms, head, hard hat) with walking animation: limb swing, bobbing and turning.
+### 3D engine (night investigation look)
+- Hand-written WebGL 1, no libraries. Each level has 7–10 lights: sodium and LED floodlights, lamps, lit windows and headlights. A shadow map gives soft shadows from the main floodlight.
+- Procedural surface detail in the shader: wet concrete with slab joints and puddles that reflect the lights, ribbed and rusty steel containers, red mud, tarp, wood, parquet floor, cork board and dark glass.
+- Light shafts in the mist, bloom around bright lights, rain streaks outdoors, a film-style colour grade, vignette and grain.
+- **Characters** are detailed workers in hi-vis vests in each player's colour, with reflective strips that catch the light, hard hats and headlamps in the mine. They are animated every frame (walk cycle, bobbing, turning).
 - **Collision** against every obstacle, plus A* pathfinding on a 0.3 m grid for click-to-walk.
-- Name tags and pad labels are HTML positioned over the 3D scene each frame.
+- **Graphics: High / Low** button in the header. Low uses fewer pixels, smaller shadows and less blur, for older laptops and phones. Phones start on Low.
+- Name tags and ring labels are HTML positioned over the 3D scene each frame.
 
 ### Accessibility
 - Every action can be done by keyboard. The "Walk to" buttons offer an alternative to steering.
@@ -97,7 +108,7 @@ With 2 or 3 players, some players own more than one pad. With 4 players, everyon
 
 ### Files
 ```
-/index.html   ← the game (screens, WebGL engine, characters, pathfinding, Monte Carlo labs, maps)
+/index.html   ← the game (screens, night WebGL engine, 3D levels, characters, pathfinding, Monte Carlo labs, maps)
 /data.js      ← story, clues, answers, hints, real cases, level layouts, player keys (edit here)
 /README.md    ← this file
 ```
