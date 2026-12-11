@@ -1,4 +1,4 @@
-# Escape the Chain · 3D co-op escape room (RISK: High Tech)
+# Escape the Chain · 3D co-op escape room with level briefings (RISK: High Tech)
 
 A **30-minute, 2–4 player** 3D escape room about forced labor in the cobalt supply chain. Each player walks their own animated investigator through **five 3D levels**, one for each stage of the chain. Every level ends in a **Monte Carlo simulation** with a live **map**. The companies and people in the levels are **fictional**. The **introduction and ending show the real cases** behind each level, with sources.
 
@@ -41,7 +41,19 @@ A **30-minute, 2–4 player** 3D escape room about forced labor in the cobalt su
 - **Keyboard-only / screen reader:** the "Walk to" buttons in the Objectives panel send the selected player to their pads.
 - **Camera:** drag to rotate, scroll to zoom, or use the on-screen buttons.
 
+### Level briefings (this version)
+Before every level, the team sees a **briefing screen**: a rotating 3D preview of the site, a short synopsis of the story so far, **the question the level asks**, where it takes place, who they'll meet, which simulation and map they'll use, what to look for, and which player is responsible for which pad. Briefings **explain the level without giving the answer**. The timer pauses while the team reads, and the mine level carries a content note. Briefing text is in `SYNOPSIS` in `data.js`.
+
+| Level | Briefing question (no answer given) |
+|---|---|
+| 1. Container Dock | Which route did the container really take, and could it have stopped somewhere its labels were changed? |
+| 2. Assembly Plant | What share of the batteries really comes from supplier KX? |
+| 3. Refinery | Could the certified ore alone have produced everything Halvard shipped? If not, how much came from somewhere else? |
+| 4. Mine | How many hand-dug pits are really on the concession, including the ones no one photographed? |
+| 5. Customs Hearing | How much of the shipment is likely affected, and should it be detained or released? |
+
 ### Level loop
+0. Read the briefing, then press **Enter level**.
 1. Each player walks onto **their own clue pads** (shown in their colour) to collect clue documents.
 2. One player walks onto the **simulation console**, which unlocks the Monte Carlo lab and the map.
 3. Run the simulation, then **solve the lock**.
@@ -97,7 +109,7 @@ With 2 or 3 players, some players own more than one pad. With 4 players, everyon
 
 | Phase | Goal | Output |
 |---|---|---|
-| **0. Done** | Playable 3D co-op build | 5 levels, 2–4 players, Monte Carlo + map per level, intro and ending with real cases |
+| **0. Done** | Playable 3D co-op build | 5 levels with briefings, 2–4 players, Monte Carlo + map per level, intro and ending with real cases |
 | **1. Playtest (week 1)** | 2–3 teams of 2–4 | Time per level (target 5–6 min), confusion points, keyboard crowding with 4 players |
 | **2. Balance & accuracy (week 2)** | Tune | Answer ranges, hint wording, fact-check every real case |
 | **3. Polish (week 3)** | Classroom-ready | Sound cues, a projector mode, a facilitator guide, a printable evidence sheet |

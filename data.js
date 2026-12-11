@@ -29,6 +29,7 @@ const INTRO = {
   ],
   mission: `A container of ${'Aurora X'} phones from ${'Northstar Mobile'} has been detained at customs under a forced-labor import ban. Northstar says its supply chain is clean. You are a team of Lumen Watch investigators. Your team has 30 minutes to trace the shipment back through five sealed rooms, one for each stage of the chain, and bring evidence to the customs hearing.`,
   how: [
+    'Before each level, read a short briefing: where you are, what\u2019s at stake and the question you need to answer. The timer pauses while you read.',
     'Each level is one stage of the supply chain. Walk your investigator around the 3D site.',
     'Each player has their own keys (shown on the setup screen), and everyone can move at once. You can also select a player\u2019s name, then click the floor to walk there.',
     'Step onto your own glowing clue pads to collect clues. Each clue belongs to one player, so everyone has to move.',
@@ -150,3 +151,44 @@ const PLAYER_STYLE = [
   { color:'#3ddc97', keys:'I J K L', up:'KeyI', left:'KeyJ', down:'KeyK', right:'KeyL', hat:'#3ddc97' },
   { color:'#e86ab0', keys:'T F G H', up:'KeyT', left:'KeyF', down:'KeyG', right:'KeyH', hat:'#e86ab0' }
 ];
+
+/* ---------- Level briefings: shown before each level ----------
+   They set the scene and the question WITHOUT giving the answer. */
+const SYNOPSIS = {
+  dock: {
+    setting: 'Port terminal 7, run by Tidewater Logistics. Cranes, stacked containers and one detained box painted orange.',
+    story: 'Container TWLU-4471 is full of Aurora X phones. Its paperwork says it sailed straight from the assembly plant in 41 days. Customs isn’t convinced.',
+    question: 'Which route did the container really take, and could it have stopped somewhere its labels were changed?',
+    method: 'Voyage simulator: run thousands of journeys on each possible route and see which journey times are normal.',
+    map: 'World route map: where every simulated ship would be on day 41.',
+    watch: 'Seals, timestamps and anything that says “direct”.' },
+  assembly: {
+    setting: 'Brightline Assembly, battery line B. A conveyor of battery packs, two robot arms and a locked supplier office.',
+    story: 'Brightline’s manager says supplier KX makes only a small share of the batteries, and that KX is fully certified. KX buys its cobalt from a refinery linked to a mining company under suspicion.',
+    question: 'What share of the batteries really comes from supplier KX?',
+    method: 'Sampling simulator: test different possible shares against a random inspection of battery packs.',
+    map: 'Supplier flow map: how much each supplier really sends, and which shares fit the evidence.',
+    watch: 'The difference between what a contract says and what inspectors actually found.' },
+  refinery: {
+    setting: 'Halvard Refining, a cobalt hydroxide plant. Distillation towers, storage tanks and two ore piles, one of them unlabelled.',
+    story: 'Halvard says every tonne it processes comes from certified industrial mines and that its books balance.',
+    question: 'Could the certified ore alone have produced everything Halvard shipped? If not, how much came from somewhere else?',
+    method: 'Mass-balance simulator: run thousands of production quarters with realistic, random recovery rates.',
+    map: 'Flow (Sankey) map: ore going in, cobalt coming out, and the gap between them.',
+    watch: 'What goes in, what comes out, and what the process can realistically recover.' },
+  mine: {
+    setting: 'Kestrel Mining Group, concession K-12. A huge open pit, and smaller holes scattered around its rim.',
+    story: 'Kestrel’s site director says this is an industrial concession with no informal digging. Two drone surveys photographed hand-dug pits anyway, but neither saw all of them.',
+    question: 'How many hand-dug pits are really on the concession, including the ones no one photographed?',
+    method: 'Capture–recapture simulator: a real method used to count hidden populations from overlapping surveys.',
+    map: 'Concession map: pits each survey saw, pits both saw, and the ones still unseen.',
+    watch: 'How much the two surveys overlap.',
+    note: 'Content note: this level refers to child labor.' },
+  hearing: {
+    setting: 'The port’s customs hearing room. An evidence board, a long table and the detained container.',
+    story: 'Northstar Mobile wants its phones released today and says it had no knowledge of any problem. The hearing officer wants your evidence, in order, from the ground up.',
+    question: 'How much of the shipment is likely affected, and should it be detained or released?',
+    method: 'Combined-uncertainty simulator: bring together what you estimated in every level.',
+    map: 'Chain map: the whole route from mine to customs.',
+    watch: 'Your four evidence cards and the digit on each one.' }
+};

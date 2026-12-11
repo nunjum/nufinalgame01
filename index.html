@@ -158,6 +158,25 @@ h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
 .rc h3{font-size:20px;font-weight:900;margin-bottom:6px}.rc p{margin:0 0 6px}.rc .src{font-size:13px;color:#3d5a75}.rc .src a{color:#3d6a93}
 .close{font-size:19px;max-width:70ch;margin:24px 0 0;color:#e2eefa}
 </style>
+
+<style>
+/* level briefing */
+.bpage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;max-width:1280px;margin:0 auto;padding:clamp(18px,3vw,40px) max(2.5vw,14px);align-items:start}
+@media(max-width:900px){.bpage{grid-template-columns:1fr}}
+.bview{position:relative;aspect-ratio:16/11;width:100%;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#061a30;box-shadow:0 0 0 5px var(--bp),0 0 0 6px #eaf4ff44}
+.bview canvas{position:absolute;inset:0;width:100%;height:100%}
+.bnum{display:flex;align-items:center;gap:12px;margin-bottom:6px}.bnum span{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c);color:var(--ink);font-weight:900;font-size:22px}
+.bnum small{color:var(--sub);font-weight:800;font-size:14px}
+.bpage h1{font-size:clamp(34px,4.6vw,54px);font-weight:900;line-height:1.02;margin-bottom:12px}
+.bq{background:var(--paper);color:var(--ink);border-radius:14px;padding:16px 18px;border-left:10px solid var(--acc);margin:16px 0}
+.bq small{display:block;font-weight:800;font-size:12px;color:#3d6a93}.bq b{display:block;font-size:20px;line-height:1.25;margin-top:2px}
+.bdl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;margin:0;font-size:15px}
+.bdl dt{font-weight:800;color:var(--sub);font-size:13px;padding-top:2px}.bdl dd{margin:0;color:#e2eefa}
+.roles{display:grid;gap:6px;margin-top:14px}
+.roles div{display:flex;gap:10px;align-items:center;background:#ffffff0a;border:1px solid #eaf4ff22;border-radius:12px;padding:8px 12px;font-size:14px}
+.roles i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.cnote{color:var(--bad);font-size:14px;font-weight:700;margin-top:12px}
+</style>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box" id="mbox"></div></div>
 
 <script src="data.js"></script>
@@ -178,7 +197,7 @@ function fresh(){return{screen:'intro',n:2,names:['','','',''],level:0,time:GAME
 function freshLevel(){return{found:[],sim:false,ran:false,lab:null,open:false,done:false}}
 let S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const loadSave=()=>{try{const t=JSON.parse(localStorage.getItem(KEY)||'null');return t&&t.started&&t.screen==='game'?t:null}catch(e){return null}};
+const loadSave=()=>{try{const t=JSON.parse(localStorage.getItem(KEY)||'null');return t&&t.started&&(t.screen==='game'||t.screen==='brief')?t:null}catch(e){return null}};
 let lastFocus=null;
 function modal(html,bind){lastFocus=document.activeElement;$('#mbox').innerHTML=html;$('#modal').style.display='flex';bind&&bind();const f=$('#mbox').querySelector('button,input,a');f&&f.focus()}
 function closeM(){$('#modal').style.display='none';$('#mbox').innerHTML='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
@@ -518,12 +537,12 @@ const MAPS={
 };
 
 /* ======================= HEADER ======================= */
-function renderChain(){$('#chain').innerHTML=ROOMS.map((r,i)=>`${i?'<b aria-hidden="true">→</b>':''}<span style="--c:${r.color}" class="${S.screen==='game'&&S.level===i?'on':''} ${S.solved.includes(r.id)?'done':''}"><i aria-hidden="true"></i>${esc(r.stage)}${S.solved.includes(r.id)?' ✓':''}</span>`).join('')}
+function renderChain(){$('#chain').innerHTML=ROOMS.map((r,i)=>`${i?'<b aria-hidden="true">→</b>':''}<span style="--c:${r.color}" class="${(S.screen==='game'||S.screen==='brief')&&S.level===i?'on':''} ${S.solved.includes(r.id)?'done':''}"><i aria-hidden="true"></i>${esc(r.stage)}${S.solved.includes(r.id)?' ✓':''}</span>`).join('')}
 function renderTimer(){const t=S.time,a=Math.abs(t),s=`${t<0?'+':''}${String(Math.floor(a/60)).padStart(2,'0')}:${String(a%60).padStart(2,'0')}`;const el=$('#timer');el.textContent=S.timerOn?s:'No timer';el.classList.toggle('low',S.timerOn&&t<300);el.setAttribute('aria-label',S.timerOn?(t<0?'Overtime ':'Time left ')+s:'Timer off');$('#pauseBtn').style.display=S.timerOn&&S.screen==='game'?'':'none';$('#pauseBtn').textContent=S.paused?'Resume':'Pause'}
 setInterval(()=>{if(S.screen==='game'&&S.timerOn&&!S.paused&&!mopen()){S.time--;if(S.time===300)say('Five minutes left.');if(S.time===0)say('Time is up. Keep going in overtime.');renderTimer();if(S.time%10===0)save()}},1000);
 
 /* ======================= SCREENS ======================= */
-function render(){stopWorld();renderChain();renderTimer();if(S.screen==='intro')intro();else if(S.screen==='game')game();else ending()}
+function render(){stopWorld();renderChain();renderTimer();if(S.screen==='intro')intro();else if(S.screen==='brief')brief();else if(S.screen==='game')game();else ending()}
 const saved=loadSave();
 function intro(){
   $('#main').innerHTML=`<div class="wrap">
@@ -546,7 +565,25 @@ function intro(){
 }
 const pname=i=>(S.names[i]||'').trim()||`Player ${i+1}`;
 const owner=k=>k%S.n;
-function startLevel(i){S.level=i;S.L=freshLevel();S.screen='game';S.sel=0;save();render();say(`Level ${i+1}: ${ROOMS[i].title}`)}
+function startLevel(i){S.level=i;S.L=freshLevel();S.screen='brief';S.sel=0;save();render();window.scrollTo(0,0);const h=$('#main h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}say(`Briefing for level ${i+1}: ${ROOMS[i].title}`)}
+function brief(){const r=ROOMS[S.level],y=SYNOPSIS[r.id],lay=LAYOUT[r.id];
+  const tasks=i=>[...lay.clues.map((_,k)=>owner(k)===i?`clue ${k+1}`:null).filter(Boolean),owner(3)===i?'the simulation console':null].filter(Boolean);
+  $('#main').innerHTML=`<div class="bpage" style="--c:${r.color}">
+   <div><div class="bview" id="bview"></div>
+    <div class="roles" aria-label="Who does what in this level"><b style="font-size:14px;color:var(--sub)">Your team in this level</b>${Array.from({length:S.n},(_,i)=>`<div style="--c:${PLAYER_STYLE[i].color}"><i aria-hidden="true"></i><span><b>${esc(pname(i))}</b> (${PLAYER_STYLE[i].keys}) finds ${tasks(i).length?esc(tasks(i).join(' and ')):'nothing on their own: help the others'}</span></div>`).join('')}
+     <div style="--c:#7a8796"><i aria-hidden="true"></i><span>Everyone meets on the <b>exit pad</b> once the lock opens.</span></div></div></div>
+   <div><div class="bnum"><span aria-hidden="true">${r.n}</span><small>Level ${r.n} of ${ROOMS.length} · ${esc(r.stage)} · Briefing</small></div>
+    <h1>${esc(r.title)}</h1>
+    <p class="lead" style="margin-top:0">${esc(y.story)}</p>
+    <div class="bq"><small>Your question</small><b>${esc(y.question)}</b></div>
+    <dl class="bdl"><dt>Where</dt><dd>${esc(y.setting)}</dd><dt>You’ll meet</dt><dd>${esc(r.npc.name)}, ${esc(r.npc.role)}</dd><dt>Simulation</dt><dd>${esc(y.method)}</dd><dt>Map</dt><dd>${esc(y.map)}</dd><dt>Look for</dt><dd>${esc(y.watch)}</dd></dl>
+    ${y.note?`<p class="cnote">${esc(y.note)}</p>`:''}
+    <div class="row" style="margin-top:22px"><button class="big" id="enterBtn">Enter level ${r.n}</button></div>
+    <p style="color:var(--sub);font-size:13px;margin-top:10px">The timer is paused while you read.</p></div></div>`;
+  $('#enterBtn').onclick=()=>{S.screen='game';save();render();say(`Level ${r.n}: ${r.title}. Go!`)};
+  W=World($('#bview'),r.scene,{label:`Preview of ${r.title}: ${y.setting}`,yaw:.5,pitch:.82,dist:r.id==='mine'?25:21,target:[0,0,.6],spin:.12});
+  if(W){W.chars=Array.from({length:S.n},(_,i)=>makeChar(i,lay.spawn[0]+(i-(S.n-1)/2)*1.1,lay.spawn[1]));W.onFrame=dt=>W.chars.forEach(c=>{c.ph+=dt*2;c.mv=.12})}
+}
 
 function game(){
   const r=ROOMS[S.level],lay=LAYOUT[r.id];
